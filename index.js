@@ -42,3 +42,16 @@ async function sendMessage(chatId, text) {
 app.listen(process.env.PORT, () => {
   console.log(`Server running on port ${process.env.PORT}`);
 });
+// Keep-alive ping every 14 minutes
+const RENDER_URL = process.env.RENDER_URL; // add this to env vars
+
+if (RENDER_URL) {
+  setInterval(async () => {
+    try {
+      await axios.get(RENDER_URL);
+      console.log('Keep-alive ping sent');
+    } catch (err) {
+      console.log('Keep-alive failed:', err.message);
+    }
+  }, 14 * 60 * 1000); // every 14 minutes
+}
